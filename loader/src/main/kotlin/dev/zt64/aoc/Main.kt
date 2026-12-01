@@ -1,19 +1,21 @@
 package dev.zt64.aoc
 
 import com.github.ajalt.clikt.core.CliktCommand
+import com.github.ajalt.clikt.core.UsageError
 import com.github.ajalt.clikt.core.main
 import com.github.ajalt.clikt.parameters.arguments.argument
 import com.github.ajalt.clikt.parameters.arguments.check
-import com.github.ajalt.clikt.parameters.arguments.transformAll
+import com.github.ajalt.clikt.parameters.arguments.optional
+import com.github.ajalt.clikt.parameters.options.flag
 import com.github.ajalt.clikt.parameters.options.option
+import com.github.ajalt.clikt.parameters.types.choice
 import com.github.ajalt.clikt.parameters.types.int
 import dev.zt64.aoc.solution.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
-import kotlin.io.path.Path
-import kotlin.io.path.readText
+import java.time.Month
 import kotlin.time.Duration
 import kotlin.time.measureTimedValue
 
@@ -34,56 +36,69 @@ private val days: Map<Int, (String) -> Day> = mapOf(
     12 to ::Day12
 )
 
-private enum class Part(val label: String) {
+internal enum class Part(val label: String) {
     ONE("1"),
     TWO("2")
 }
 
-private class Loader : CliktCommand() {
+internal class Loader : CliktCommand() {
     private val dayIndex by argument("day")
         .int()
-        .transformAll(required = false) { values ->
-            values.firstOrNull() ?: LocalDate.now().dayOfMonth
-        }.check("must be one of: ${days.keys.sorted().joinToString()}") { it in days }
-    private val input by option()
+        .optional()
+        .check("must be one of: ${days.keys.sorted().joinToString()}") { it in days }
+    private val part by option("--part", help = "Run only part 1 or 2.").choice(
+        "1" to Part.ONE,
+        "2" to Part.TWO
+    )
+    private val example by option("--example", help = "Run only the bundled example input.").flag()
+    private val input by option("--input", help = "Run only the input from this file.")
 
     override fun run() = runBlocking {
-        val dayConstructor = days.getValue(dayIndex)
-        val paddedDay = dayIndex.toString().padStart(2, '0')
+        val inputPath = input
+        if (example && inputPath != null) {
+            throw UsageError("--example and --input cannot be used together")
+        }
+        val day = resolveDay(dayIndex, LocalDate.now(), days.keys)
+        val dayConstructor = days.getValue(day)
+        val parts = part?.let(::listOf) ?: Part.entries
+        val inputLoader = InputLoader()
 
-        println("\n🎄 AOC $YEAR Day ${dayIndex.toString().padStart(2, '0')} 🎄")
+        println("\n🎄 AOC $YEAR Day ${day.toString().padStart(2, '0')} 🎄")
         println("═".repeat(30))
         println()
 
         withContext(Dispatchers.IO) {
-            loadInput(paddedDay, "example.txt")?.let { exampleInput ->
-                println("Example Input:")
-                runDay(dayConstructor(exampleInput))
-                println()
+            when {
+                inputPath != null -> {
+                    println("Input:")
+                    runDay(inputLoader.fromFile(inputPath), dayConstructor, parts, ::runPart)
+                }
+                example -> {
+                    println("Example Input:")
+                    runDay(inputLoader.requiredExample(day), dayConstructor, parts, ::runPart)
+                }
+                else -> {
+                    inputLoader.example(day)?.let { exampleInput ->
+                        println("Example Input:")
+                        runDay(exampleInput, dayConstructor, parts, ::runPart)
+                        println()
+                    }
+                    println("Real Input:")
+                    runDay(inputLoader.real(day), dayConstructor, parts, ::runPart)
+                }
             }
-
-            println("Real Input:")
-            val realInput =
-                input?.let { Path(it).readText() }
-                    ?: loadInput(paddedDay, "input.txt")
-                    ?: error("Could not find input file for day $paddedDay")
-
-            runDay(dayConstructor(realInput))
         }
     }
 
-    private fun loadInput(paddedDay: String, filename: String): String? {
-        return Day::class.java.getResource("/day/$paddedDay/$filename")?.readText()
-    }
-
-    private fun runDay(day: Day) {
-        runPart(Part.ONE, day::part1)
-        runPart(Part.TWO, day::part2)
-    }
-
-    private fun runPart(part: Part, solve: () -> Any) {
-        val (result, duration) = measureTimedValue(solve)
+    private fun runPart(part: Part, day: Day) {
+        val (result, duration) = measureTimedValue {
+            when (part) {
+                Part.ONE -> day.part1()
+                Part.TWO -> day.part2()
+            }
+        }
         val formattedDuration = duration.formatNicely()
+
         println("* Part ${part.label} (${formattedDuration.padStart(6)}): $result")
     }
 
@@ -91,6 +106,21 @@ private class Loader : CliktCommand() {
         inWholeSeconds > 0 -> "%.2fs".format(inWholeMilliseconds / 1000.0)
         else -> "%.2fms".format(inWholeNanoseconds / 1_000_000.0)
     }
+}
+
+internal fun runDay(
+    input: String,
+    constructor: (String) -> Day,
+    parts: List<Part>,
+    runPart: (Part, Day) -> Unit
+) {
+    parts.forEach { part -> runPart(part, constructor(input)) }
+}
+
+internal fun resolveDay(day: Int?, today: LocalDate, registeredDays: Set<Int>): Int {
+    if (day != null) return day
+    if (today.month == Month.DECEMBER && today.dayOfMonth in registeredDays) return today.dayOfMonth
+    throw UsageError("Specify a day; today's date does not match an available December day")
 }
 
 fun main(args: Array<String>) = Loader().main(args)
