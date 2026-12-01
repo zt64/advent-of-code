@@ -2,15 +2,6 @@ name: Check
 
 on:
     push:
-        branches: [ main ]
-        paths:
-            - '**.kt'
-            - '**.kts'
-            - 'gradle.properties'
-            - '.github/workflows/*.yml'
-            - 'gradle/**'
-    pull_request:
-        branches: [ main ]
         paths:
             - '**.kt'
             - '**.kts'
@@ -18,10 +9,6 @@ on:
             - '.github/workflows/*.yml'
             - 'gradle/**'
     workflow_dispatch:
-
-concurrency:
-    group: check-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-    cancel-in-progress: true
 
 jobs:
     check:
