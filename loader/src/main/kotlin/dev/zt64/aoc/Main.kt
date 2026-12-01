@@ -17,6 +17,7 @@ import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import java.time.Month
 import kotlin.time.Duration
+import kotlin.time.DurationUnit
 import kotlin.time.measureTimedValue
 
 private const val YEAR = 2026
@@ -108,8 +109,10 @@ internal class Loader : CliktCommand() {
     }
 
     private fun Duration.formatNicely(): String = when {
-        inWholeSeconds > 0 -> "%.2fs".format(inWholeMilliseconds / 1000.0)
-        else -> "%.2fms".format(inWholeNanoseconds / 1_000_000.0)
+        inWholeSeconds > 0 -> toString(DurationUnit.SECONDS, 2)
+        inWholeMilliseconds > 0 -> toString(DurationUnit.MILLISECONDS, 2)
+        inWholeMicroseconds > 0 -> toString(DurationUnit.MICROSECONDS, 2)
+        else -> toString(DurationUnit.NANOSECONDS, 0)
     }
 }
 
