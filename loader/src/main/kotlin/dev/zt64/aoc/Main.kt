@@ -91,11 +91,16 @@ internal class Loader : CliktCommand() {
     }
 
     private fun runPart(part: Part, day: Day) {
-        val (result, duration) = measureTimedValue {
-            when (part) {
-                Part.ONE -> day.part1()
-                Part.TWO -> day.part2()
+        val (result, duration) = try {
+            measureTimedValue {
+                when (part) {
+                    Part.ONE -> day.part1()
+                    Part.TWO -> day.part2()
+                }
             }
+        } catch (_: NotImplementedError) {
+            println("* Part ${part.label}: not implemented")
+            return
         }
         val formattedDuration = duration.formatNicely()
 
