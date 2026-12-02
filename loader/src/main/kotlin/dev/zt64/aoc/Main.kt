@@ -3,6 +3,7 @@ package dev.zt64.aoc
 import com.github.ajalt.clikt.core.CliktCommand
 import com.github.ajalt.clikt.core.UsageError
 import com.github.ajalt.clikt.core.main
+import com.github.ajalt.clikt.core.terminal
 import com.github.ajalt.clikt.parameters.arguments.argument
 import com.github.ajalt.clikt.parameters.arguments.check
 import com.github.ajalt.clikt.parameters.arguments.optional
@@ -10,6 +11,8 @@ import com.github.ajalt.clikt.parameters.options.flag
 import com.github.ajalt.clikt.parameters.options.option
 import com.github.ajalt.clikt.parameters.types.choice
 import com.github.ajalt.clikt.parameters.types.int
+import com.github.ajalt.mordant.rendering.TextColors.*
+import com.github.ajalt.mordant.rendering.TextStyles.*
 import dev.zt64.aoc.solution.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -17,7 +20,6 @@ import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import java.time.Month
 import kotlin.time.Duration
-import kotlin.time.DurationUnit
 import kotlin.time.measureTimedValue
 
 private const val YEAR = 2026
@@ -63,35 +65,43 @@ internal class Loader : CliktCommand() {
         val dayConstructor = days.getValue(day)
         val parts = part?.let(::listOf) ?: Part.entries
         val inputLoader = InputLoader()
+        val runExamplePart: (Part, Day) -> Unit = { currentPart, currentDay ->
+            runPart(currentPart, currentDay, inputLoader.expectedExample(day, currentPart))
+        }
 
-        println("\n🎄 AOC $YEAR Day ${day.toString().padStart(2, '0')} 🎄")
-        println("═".repeat(30))
-        println()
+        val title = bold(green("Advent of Code $YEAR"))
+        val dayLabel = bold(yellow("Day $day"))
+        terminal.println("$title  ${dim("·")}  $dayLabel  🎄")
+        terminal.println()
 
         withContext(Dispatchers.IO) {
             when {
                 inputPath != null -> {
-                    println("Input:")
+                    printHeading("Input")
                     runDay(inputLoader.fromFile(inputPath), dayConstructor, parts, ::runPart)
                 }
                 example -> {
-                    println("Example Input:")
-                    runDay(inputLoader.requiredExample(day), dayConstructor, parts, ::runPart)
+                    printHeading("Example Input")
+                    runDay(inputLoader.requiredExample(day), dayConstructor, parts, runExamplePart)
                 }
                 else -> {
                     inputLoader.example(day)?.let { exampleInput ->
-                        println("Example Input:")
-                        runDay(exampleInput, dayConstructor, parts, ::runPart)
-                        println()
+                        printHeading("Example Input")
+                        runDay(exampleInput, dayConstructor, parts, runExamplePart)
+                        terminal.println()
                     }
-                    println("Real Input:")
+                    printHeading("Real Input")
                     runDay(inputLoader.real(day), dayConstructor, parts, ::runPart)
                 }
             }
         }
     }
 
-    private fun runPart(part: Part, day: Day) {
+    private fun printHeading(label: String) {
+        terminal.println("${cyan("◆")} ${bold(label)}")
+    }
+
+    private fun runPart(part: Part, day: Day, expected: String? = null) {
         val (result, duration) = try {
             measureTimedValue {
                 when (part) {
@@ -100,19 +110,29 @@ internal class Loader : CliktCommand() {
                 }
             }
         } catch (_: NotImplementedError) {
-            println("* Part ${part.label}: not implemented")
+            terminal.println("  ${bold("Part ${part.label}")}  ${dim("not implemented")}")
             return
         }
         val formattedDuration = duration.formatNicely()
 
-        println("* Part ${part.label} (${formattedDuration.padStart(6)}): $result")
+        terminal.print(
+            "  ${bold("Part ${part.label}")}  ${dim(formattedDuration.padStart(6))}" +
+                "  ${dim("→")}  ${blue(result.toString())}"
+        )
+        if (expected != null) {
+            if (result.toString() == expected) {
+                terminal.println("  ${green("✓")}")
+            } else {
+                terminal.println("  ${red("✗")} ${red("Expected: $expected")}")
+            }
+        } else {
+            terminal.println()
+        }
     }
 
     private fun Duration.formatNicely(): String = when {
-        inWholeSeconds > 0 -> toString(DurationUnit.SECONDS, 2)
-        inWholeMilliseconds > 0 -> toString(DurationUnit.MILLISECONDS, 2)
-        inWholeMicroseconds > 0 -> toString(DurationUnit.MICROSECONDS, 2)
-        else -> toString(DurationUnit.NANOSECONDS, 0)
+        inWholeSeconds > 0 -> "%.2fs".format(inWholeMilliseconds / 1000.0)
+        else -> "%.2fms".format(inWholeNanoseconds / 1_000_000.0)
     }
 }
 
