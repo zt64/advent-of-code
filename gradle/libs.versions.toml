@@ -3,6 +3,7 @@ kotlin = "2.4.21"
 coroutines = "1.11.0"
 ktor = "3.6.2"
 ktlintPlugin = "14.0.1"
+graalvm = "1.1.20"
 clikt = "5.2.1"
 #noinspection UnusedVersionCatalogEntry
 ktlint = "1.8.0"
@@ -16,3 +17,4 @@ clikt = { module = "com.github.ajalt.clikt:clikt", version.ref = "clikt" }
 [plugins]
 kotlin = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintPlugin" }
+graalBuildTools = { id = "org.graalvm.buildtools.native", version.ref = "graalvm" }

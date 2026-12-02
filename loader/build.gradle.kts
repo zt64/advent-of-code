@@ -3,7 +3,7 @@ plugins {
 
     alias(libs.plugins.kotlin)
     alias(libs.plugins.ktlint)
-    id("org.graalvm.buildtools.native") version "0.10.4"
+    alias(libs.plugins.graalBuildTools)
 }
 
 val jvmVersion = 25
@@ -14,6 +14,11 @@ kotlin {
 
 application {
     mainClass = "dev.zt64.aoc.MainKt"
+    applicationDefaultJvmArgs = listOf("--enable-native-access=ALL-UNNAMED")
+}
+
+tasks.run {
+    environment("FORCE_COLOR", "1")
 }
 
 graalvmNative {
