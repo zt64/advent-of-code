@@ -4,6 +4,7 @@ class Day02(input: String) : Day(input) {
     private val program = input.toCharArray()
     private val waypoints = "roygbv"
     private val idealOrder = "rvbgyo"
+
     private fun CharArray.calcDist(): Int {
         var i = 0
         val size = waypoints.length
@@ -11,7 +12,7 @@ class Day02(input: String) : Day(input) {
         return sumOf { c ->
             val index = waypoints.indexOf(c)
             val dist = (index - i - 1 + size) % size + 1
-            i = (i + dist) % 6
+            i = index
             dist
         }
     }
@@ -20,7 +21,7 @@ class Day02(input: String) : Day(input) {
 
     override fun part2(): Any {
         return program
-            .sortedWith(compareBy { idealOrder.indexOf(it) })
+            .sortedBy { idealOrder.indexOf(it) }
             .toCharArray()
             .calcDist()
     }
