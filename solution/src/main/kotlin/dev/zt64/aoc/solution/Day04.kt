@@ -4,7 +4,7 @@ import dev.zt64.aoc.annotation.Solved
 
 class Day04(input: String) : Day(input) {
     private fun calcMin(barcode: String): Int {
-        for (j in 1..barcode.length + 1) {
+        for (j in 1..barcode.length) {
             val chunks = barcode.chunked(j)
 
             if (
