@@ -5,17 +5,19 @@ import dev.zt64.aoc.annotation.Solved
 class Day04(input: String) : Day(input) {
     private fun calcMin(barcode: String): Int {
         for (j in 1..barcode.length) {
-            val chunks = barcode.chunked(j)
-
             if (
                 (0..<j).all { index ->
-                    chunks.mapNotNull { it.getOrNull(index).takeIf { it != '?' } }
-                        .distinct()
-                        .size <= 1
+                    var expected = '?'
+
+                    for (k in index..<barcode.length step j) {
+                        val char = barcode[k]
+                        if (char != '?' && expected == '?') expected = char
+                        if (char != '?' && char != expected) return@all false
+                    }
+
+                    true
                 }
-            ) {
-                return j
-            }
+            ) return j
         }
 
         error("Failed to find minimum")
