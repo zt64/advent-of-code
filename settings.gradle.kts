@@ -32,4 +32,4 @@ toolchainManagement {
 }
 
 rootProject.name = "advent-of-code"
-include(":loader", ":solution", ":util")
+include(":common", ":loader", ":solution", ":util")

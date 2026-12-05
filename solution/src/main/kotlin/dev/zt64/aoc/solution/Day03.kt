@@ -1,35 +1,59 @@
 package dev.zt64.aoc.solution
 
+import dev.zt64.aoc.annotation.Solved
+import dev.zt64.aoc.util.Point2D
+import dev.zt64.aoc.util.dist
 import dev.zt64.aoc.util.toGrid
+import kotlin.math.abs
 
 class Day03(input: String) : Day(input) {
     private val grid = input.lines().toGrid()
 
     override fun part1(): Any {
-        return grid.sumOf { c1, y, x ->
-            if (c1 != '#') return@sumOf 0
+        return grid.sumOf { cell, y, x ->
+            if (cell != '#') return@sumOf 0
 
-            val columns = grid.row(y)
-                .drop(x)
-                .mapIndexedNotNull { index, value -> index.takeIf { value == '#' } }
-                .toSet()
+            val maxDistance = minOf(grid.width - x - 1, grid.height - y - 1)
 
-            val rows = grid.column(x)
-                .drop(y)
-                .mapIndexedNotNull { index, value -> index.takeIf { value == '#' } }
-                .toSet()
-
-            (columns intersect rows).filter { it != 0 }.count { d ->
-                val c2 = grid[x + d, y] // top right
-                val c3 = grid[x, y + d] // bottom left
-                val c4 = grid[x + d, y + d] // bottom right
-
-                c2 == '#' && c3 == '#' && c4 == '#'
+            (1..maxDistance).count { d ->
+                grid[x + d, y + d] == '#' &&
+                        grid[x + d, y] == '#' &&
+                        grid[x, y + d] == '#'
             }
         }
     }
 
+    @Solved(
+        example = """
+            #######
+            #######
+            #######
+            #######
+            #######
+            #######
+            #######
+        """,
+        result = "196"
+    )
     override fun part2(): Any {
-        TODO()
+        val treePoints = grid.cells.filter { it.value == '#' }.toList()
+
+        return treePoints.sumOf { (tl) ->
+            treePoints.count { (tr) ->
+                if (tl == tr || tr.x <= tl.x) return@count false
+
+                val dx = abs(tl.x - tr.x)
+                val dy = abs(tl.y - tr.y)
+
+                val bottomLeft = Point2D(tl.x - dy, tl.y - dx)
+                val bottomRight = Point2D(tr.x - dy, tr.y - dx)
+
+                if (bottomLeft !in grid || bottomRight !in grid) return@count false
+
+                tl.dist(bottomRight) == tr.dist(bottomLeft) &&
+                        grid[bottomLeft] == '#' &&
+                        grid[bottomRight] == '#'
+            }
+        }
     }
 }

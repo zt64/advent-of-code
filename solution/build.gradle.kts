@@ -8,5 +8,6 @@ kotlin {
 }
 
 dependencies {
+    implementation(project(":common"))
     implementation(project(":util"))
 }

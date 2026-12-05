@@ -1,5 +1,10 @@
 package dev.zt64.aoc.util
 
+data class GridCell<T : Any>(
+    val position: Point2D,
+    val value: T
+)
+
 /**
  * A fixed-size, two-dimensional grid stored in row-major order.
  *
@@ -107,6 +112,20 @@ class Grid2D<T : Any>(
             }
         }
 
+    val cells: Sequence<GridCell<T>>
+        get() = points.map { position ->
+            GridCell(position, this[position])
+        }
+
+    val points: Sequence<Point2D>
+        get() = sequence {
+            for (y in 0 until height) {
+                for (x in 0 until width) {
+                    yield(Point2D(x, y))
+                }
+            }
+        }
+
     /** Iterates over values from left to right, top to bottom. */
     override fun iterator(): Iterator<T> = data.iterator()
 
@@ -128,6 +147,17 @@ class Grid2D<T : Any>(
             for (x in 0 until width) sum += selector(data[base + x], y, x)
         }
         return sum
+    }
+
+    fun filter(filter: (value: T) -> Boolean): List<Pair<Point2D, T>> {
+        return buildList {
+            for (y in 0 until height) {
+                for (x in 0 until width) {
+                    val p = Point2D(x, y)
+                    if (filter(get(p))) add(p to get(p))
+                }
+            }
+        }
     }
 
     /** Counts cells for which [selector] returns `true`. */

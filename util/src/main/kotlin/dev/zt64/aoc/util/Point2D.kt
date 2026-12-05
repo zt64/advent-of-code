@@ -28,4 +28,7 @@ val Point2D.neighbors: List<Point2D>
 val Point2D.cardinalNeighbors: List<Point2D>
     get() = Directions.CARDINALS.map { Point2D(this.x + it.second, this.y + it.first) }
 
-fun Point2D.manhattanDistance(other: Point2D): Int = abs(x - other.x) + abs(y - other.y)
+/**
+ * Manhattan distance between two points
+ */
+fun Point2D.dist(other: Point2D): Int = abs(other.x - x) + abs(other.y - y)
