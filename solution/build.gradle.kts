@@ -5,6 +5,9 @@ plugins {
 
 kotlin {
     jvmToolchain(25)
+    compilerOptions {
+        freeCompilerArgs.add("-Xcollection-literals")
+    }
 }
 
 dependencies {
