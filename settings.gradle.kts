@@ -2,8 +2,6 @@
 
 import org.gradle.toolchains.foojay.FoojayToolchainResolver
 
-enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
-
 pluginManagement {
     repositories {
         gradlePluginPortal()
@@ -32,4 +30,4 @@ toolchainManagement {
 }
 
 rootProject.name = "advent-of-code"
-include(":common", ":loader", ":solution", ":util")
+include(":common", ":loader", ":solution", ":util", ":visualization")
