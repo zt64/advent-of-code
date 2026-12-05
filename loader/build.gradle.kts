@@ -13,6 +13,7 @@ kotlin {
 }
 
 application {
+    applicationName = "aoc-2026"
     mainClass = "dev.zt64.aoc.MainKt"
     applicationDefaultJvmArgs = listOf("--enable-native-access=ALL-UNNAMED")
 }
@@ -31,8 +32,8 @@ graalvmNative {
 
     binaries {
         named("main") {
-
-            buildArgs("-O3")
+            imageName = "aoc-2026"
+            buildArgs("-O3", "-march=native")
 
             resources.autodetect()
         }
