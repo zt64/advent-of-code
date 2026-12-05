@@ -21,22 +21,25 @@ tasks.run {
     environment("FORCE_COLOR", "1")
 }
 
+tasks.withType<JavaExec>().configureEach {
+    environment("FORCE_COLOR", "1")
+    jvmArgs("--enable-native-access=ALL-UNNAMED")
+}
+
 graalvmNative {
     toolchainDetection = true
 
     binaries {
         named("main") {
-            javaLauncher.set(
-                javaToolchains.launcherFor {
-                    languageVersion.set(JavaLanguageVersion.of(jvmVersion))
-                    vendor.set(JvmVendorSpec.matching("Oracle"))
-                }
-            )
 
             buildArgs("-O3")
 
             resources.autodetect()
         }
+    }
+
+    metadataRepository {
+        enabled.set(true)
     }
 }
 
@@ -45,5 +48,6 @@ dependencies {
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.okhttp)
     implementation(libs.clikt)
+    implementation(project(":common"))
     implementation(project(":solution"))
 }
