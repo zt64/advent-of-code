@@ -1,12 +1,9 @@
 package dev.zt64.aoc.annotation
 
-/**
- * Solved
- *
- * @property example
- * @property result
- */
+/** Example input and expected result for a puzzle part */
 @Target(AnnotationTarget.FUNCTION)
+@Retention(AnnotationRetention.RUNTIME)
+@Repeatable
 annotation class Solved(
     val example: String,
     val result: String

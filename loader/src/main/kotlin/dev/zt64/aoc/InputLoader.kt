@@ -6,20 +6,7 @@ import java.io.IOException
 import kotlin.io.path.Path
 import kotlin.io.path.readText
 
-internal class InputLoader {
-    fun example(day: Int): String? {
-        return resource(day, "example.txt")
-    }
-
-    fun requiredExample(day: Int): String = example(day)
-        ?: throw CliktError("Could not find example input for day $day")
-
-    fun expectedExample(day: Int, part: Part): String? {
-        return resource(day, "example-part${part.label}.txt")?.let {
-            if (it.endsWith("\r\n")) it.dropLast(2) else it.removeSuffix("\n")
-        }
-    }
-
+internal object InputLoader {
     fun real(day: Int): String = resource(day, "input.txt")
         ?: throw CliktError("Could not find input for day $day")
 

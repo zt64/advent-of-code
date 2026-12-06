@@ -49,6 +49,7 @@ dependencies {
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.okhttp)
     implementation(libs.clikt)
+    implementation(kotlin("reflect"))
     implementation(project(":common"))
     implementation(project(":solution"))
 }

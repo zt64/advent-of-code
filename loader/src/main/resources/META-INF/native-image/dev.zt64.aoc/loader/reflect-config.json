@@ -1,0 +1,14 @@
+[
+  { "name": "dev.zt64.aoc.solution.Day01", "methods": [{ "name": "part1", "parameterTypes": [] }, { "name": "part2", "parameterTypes": [] }] },
+  { "name": "dev.zt64.aoc.solution.Day02", "methods": [{ "name": "part1", "parameterTypes": [] }, { "name": "part2", "parameterTypes": [] }] },
+  { "name": "dev.zt64.aoc.solution.Day03", "methods": [{ "name": "part1", "parameterTypes": [] }, { "name": "part2", "parameterTypes": [] }] },
+  { "name": "dev.zt64.aoc.solution.Day04", "methods": [{ "name": "part1", "parameterTypes": [] }, { "name": "part2", "parameterTypes": [] }] },
+  { "name": "dev.zt64.aoc.solution.Day05", "methods": [{ "name": "part1", "parameterTypes": [] }, { "name": "part2", "parameterTypes": [] }] },
+  { "name": "dev.zt64.aoc.solution.Day06", "methods": [{ "name": "part1", "parameterTypes": [] }, { "name": "part2", "parameterTypes": [] }] },
+  { "name": "dev.zt64.aoc.solution.Day07", "methods": [{ "name": "part1", "parameterTypes": [] }, { "name": "part2", "parameterTypes": [] }] },
+  { "name": "dev.zt64.aoc.solution.Day08", "methods": [{ "name": "part1", "parameterTypes": [] }, { "name": "part2", "parameterTypes": [] }] },
+  { "name": "dev.zt64.aoc.solution.Day09", "methods": [{ "name": "part1", "parameterTypes": [] }, { "name": "part2", "parameterTypes": [] }] },
+  { "name": "dev.zt64.aoc.solution.Day10", "methods": [{ "name": "part1", "parameterTypes": [] }, { "name": "part2", "parameterTypes": [] }] },
+  { "name": "dev.zt64.aoc.solution.Day11", "methods": [{ "name": "part1", "parameterTypes": [] }, { "name": "part2", "parameterTypes": [] }] },
+  { "name": "dev.zt64.aoc.solution.Day12", "methods": [{ "name": "part1", "parameterTypes": [] }, { "name": "part2", "parameterTypes": [] }] }
+]

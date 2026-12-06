@@ -9,6 +9,26 @@ import kotlin.math.abs
 class Day03(input: String) : Day(input) {
     private val grid = input.lines().toGrid()
 
+    @Solved(
+        example = """
+            #####
+            #####
+            #####
+            #####
+            #####
+        """,
+        result = "30"
+    )
+    @Solved(
+        example = """
+            #.#.#
+            .....
+            #.#.#
+            .....
+            #.#.#
+        """,
+        result = "5"
+    )
     override fun part1(): Any {
         return grid.sumOf { cell, y, x ->
             if (cell != '#') return@sumOf 0

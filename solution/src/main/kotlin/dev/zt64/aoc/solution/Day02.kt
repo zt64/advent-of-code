@@ -1,5 +1,7 @@
 package dev.zt64.aoc.solution
 
+import dev.zt64.aoc.annotation.Solved
+
 class Day02(input: String) : Day(input) {
     private val program = input.toCharArray()
     private val waypoints = "roygbv"
@@ -17,8 +19,10 @@ class Day02(input: String) : Day(input) {
         }
     }
 
+    @Solved(example = "rybryb", result = "16")
     override fun part1() = program.calcDist()
 
+    @Solved(example = "rybryb", result = "32")
     override fun part2(): Any {
         return program
             .sortedBy { idealOrder.indexOf(it) }
