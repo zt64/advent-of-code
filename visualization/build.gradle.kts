@@ -7,3 +7,8 @@ plugins {
 kotlin {
     jvmToolchain(25)
 }
+
+dependencies {
+    implementation(libs.compose.material3)
+    implementation(libs.compose.runtime)
+}
