@@ -20,10 +20,10 @@ class Day02(input: String) : Day(input) {
     }
 
     @Solved(example = "rybryb", result = "16")
-    override fun part1() = program.calcDist()
+    override fun part1(example: Boolean) = program.calcDist()
 
     @Solved(example = "rybryb", result = "32")
-    override fun part2(): Any {
+    override fun part2(example: Boolean): Any {
         return program
             .sortedBy { idealOrder.indexOf(it) }
             .toCharArray()

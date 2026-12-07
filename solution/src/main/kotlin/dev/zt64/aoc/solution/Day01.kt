@@ -30,7 +30,7 @@ class Day01(input: String) : Day(input) {
     private val values = input.lines().map(String::toInt)
 
     @Solved(example = EXAMPLE, result = "186276")
-    override fun part1(): Any {
+    override fun part1(example: Boolean): Any {
         return values.groupingBy { it }.eachCount().entries
             .sortedByDescending { it.value }
             .take(3)
@@ -38,7 +38,7 @@ class Day01(input: String) : Day(input) {
     }
 
     @Solved(example = EXAMPLE, result = "193050")
-    override fun part2(): Any {
+    override fun part2(example: Boolean): Any {
         return values.groupingBy { it }.eachCount().entries
             .sortedBy { it.value }
             .take(3)

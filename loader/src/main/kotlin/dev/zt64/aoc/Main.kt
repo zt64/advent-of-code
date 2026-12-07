@@ -176,8 +176,8 @@ internal class Loader : CliktCommand() {
         val (result, duration) = try {
             measureWithWarmup(warmup, sampleCount, newDay) { day ->
                 when (part) {
-                    Part.ONE -> day.part1()
-                    Part.TWO -> day.part2()
+                    Part.ONE -> day.part1(expected != null)
+                    Part.TWO -> day.part2(expected != null)
                 }
             }
         } catch (_: NotImplementedError) {

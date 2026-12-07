@@ -34,7 +34,7 @@ class Day04(input: String) : Day(input) {
         """,
         result = "16"
     )
-    override fun part1(): Any {
+    override fun part1(example: Boolean): Any {
         return input.lines().sumOf(::calcMin)
     }
 
@@ -57,7 +57,7 @@ class Day04(input: String) : Day(input) {
         """,
         result = "16"
     )
-    override fun part2(): Any {
+    override fun part2(example: Boolean): Any {
         return calcMin(input.replace("\n", ""))
     }
 }

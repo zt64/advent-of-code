@@ -29,7 +29,7 @@ class Day03(input: String) : Day(input) {
         """,
         result = "5"
     )
-    override fun part1(): Any {
+    override fun part1(example: Boolean): Any {
         return grid.sumOf { cell, y, x ->
             if (cell != '#') return@sumOf 0
 
@@ -55,7 +55,7 @@ class Day03(input: String) : Day(input) {
         """,
         result = "196"
     )
-    override fun part2(): Any {
+    override fun part2(example: Boolean): Any {
         val treePoints = grid.cells.filter { it.value == '#' }.toList()
 
         return treePoints.sumOf { (tl) ->

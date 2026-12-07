@@ -64,7 +64,7 @@ class Day05(input: String) : Day(input) {
         example = "[9] [*9] [/2] [1->9] [oct] [bksp]",
         result = "4268"
     )
-    override fun part1(): Any {
+    override fun part1(example: Boolean): Any {
         val seen: MutableSet<Long> = [0L]
         var frontier: List<Long> = [0L]
 
@@ -80,7 +80,7 @@ class Day05(input: String) : Day(input) {
         example = "[9] [*9] [/2] [1->9] [oct] [bksp]",
         result = "35332647"
     )
-    override fun part2(): Any {
+    override fun part2(example: Boolean): Any {
         val seen: MutableSet<Long> = [0L]
         var frontier: List<Long> = [0L]
 

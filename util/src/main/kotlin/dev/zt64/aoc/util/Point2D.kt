@@ -32,3 +32,23 @@ val Point2D.cardinalNeighbors: List<Point2D>
  * Manhattan distance between two points
  */
 fun Point2D.dist(other: Point2D): Int = abs(other.x - x) + abs(other.y - y)
+
+/**
+ * Get all points on a radius around [Point2D] at [radius]
+ *
+ * @param radius
+ */
+fun Point2D.manhattanRadius(radius: Int): List<Point2D> {
+    if (radius < 0) return emptyList()
+    if (radius == 0) return listOf(this)
+
+    return buildList(4 * radius) {
+        for (i in 0 until radius) {
+            val inv = radius - i // Inverted position
+            add(Point2D(x + i, y + inv))
+            add(Point2D(x + inv, y - i))
+            add(Point2D(x - i, y - inv))
+            add(Point2D(x - inv, y + i))
+        }
+    }
+}
