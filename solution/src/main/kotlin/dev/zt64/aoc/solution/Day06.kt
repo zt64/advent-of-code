@@ -95,6 +95,8 @@ class Day06(input: String) : Day(input) {
             nodesById.getValue(id) to point
         }
 
+        val target = nodesById.getValue(targetId)
+
         repeat(4) {
             knownPoints.keys.toList().forEach { node ->
                 node.edges.forEach { goal ->
@@ -105,8 +107,7 @@ class Day06(input: String) : Day(input) {
             }
         }
 
-        return graph.triangulate(knownPoints, graph.find { it.value == targetId }!!)
-            ?.let { "${it.x},${it.y}" }
-            ?: "No point found"
+        val point = knownPoints[target] ?: graph.triangulate(knownPoints, target)
+        return point?.let { "${it.x},${it.y}" } ?: "No point found"
     }
 }

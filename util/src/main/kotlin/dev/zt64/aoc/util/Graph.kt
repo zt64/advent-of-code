@@ -62,8 +62,9 @@ fun <T> Graph<T>.bfsWithDistance(start: GraphNode<T>): Sequence<Pair<GraphNode<T
     require(start in this) { "Start node is not in this graph" }
 
     return sequence {
-        val visited = mutableSetOf(start)
+        val visited = HashSet<GraphNode<T>>()
         val queue = ArrayDeque<Pair<GraphNode<T>, Int>>()
+        visited.add(start)
         queue.addLast(start to 0)
 
         while (queue.isNotEmpty()) {
@@ -82,22 +83,34 @@ fun <T> Graph<T>.bfsWithDistance(start: GraphNode<T>): Sequence<Pair<GraphNode<T
 
 data class DistanceFromPoint(val coordinate: Point2D, val distance: Int)
 
+/**
+ * Find the coordinates of the provided [goal] given a list of known [points]
+ *
+ * @param T
+ * @param points
+ * @param goal
+ * @return the point if found
+ */
 fun <T> Graph<T>.triangulate(
     points: Map<GraphNode<T>, Point2D>,
     goal: GraphNode<T>,
 ): Point2D? {
-    val sets = Array(points.size) { HashSet<Point2D>() }
+    if (points.isEmpty()) return null
 
-    val distances = points.map { (start, coordinate) ->
-        val (_, distance) = bfsWithDistance(start).first { (node) -> node === goal }
-        DistanceFromPoint(coordinate, distance)
-    }
+    val distances = bfsWithDistance(goal).toMap()
+    val constraints = points.map { (node, coordinate) ->
+        DistanceFromPoint(coordinate, distances.getValue(node))
+    }.sortedBy { it.distance }
 
-    distances.zip(sets).forEach { (point, candidates) ->
-        for (candidate in point.coordinate.manhattanRadius(point.distance)) {
-            candidates += candidate
+    val first = constraints.first()
+    var candidates = first.coordinate.manhattanRadius(first.distance).toSet()
+
+    for ((coordinate, distance) in constraints.drop(1)) {
+        candidates = candidates.filterTo(mutableSetOf()) { candidate ->
+            coordinate.dist(candidate) == distance
         }
+        if (candidates.isEmpty()) return null
     }
 
-    return sets.reduceOrNull(Set<Point2D>::intersect)?.singleOrNull()
+    return candidates.singleOrNull()
 }
