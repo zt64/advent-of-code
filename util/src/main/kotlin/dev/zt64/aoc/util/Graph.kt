@@ -80,7 +80,6 @@ fun <T> Graph<T>.bfsWithDistance(start: GraphNode<T>): Sequence<Pair<GraphNode<T
     }
 }
 
-
 data class DistanceFromPoint(val coordinate: Point2D, val distance: Int)
 
 /**
@@ -91,10 +90,7 @@ data class DistanceFromPoint(val coordinate: Point2D, val distance: Int)
  * @param goal
  * @return the point if found
  */
-fun <T> Graph<T>.triangulate(
-    points: Map<GraphNode<T>, Point2D>,
-    goal: GraphNode<T>,
-): Point2D? {
+fun <T> Graph<T>.triangulate(points: Map<GraphNode<T>, Point2D>, goal: GraphNode<T>): Point2D? {
     if (points.isEmpty()) return null
 
     val distances = bfsWithDistance(goal).toMap()

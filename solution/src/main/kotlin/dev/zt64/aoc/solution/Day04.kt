@@ -17,7 +17,9 @@ class Day04(input: String) : Day(input) {
 
                     true
                 }
-            ) return j
+            ) {
+                return j
+            }
         }
 
         error("Failed to find minimum")

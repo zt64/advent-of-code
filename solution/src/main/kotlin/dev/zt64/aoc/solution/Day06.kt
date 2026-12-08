@@ -108,6 +108,6 @@ class Day06(input: String) : Day(input) {
         }
 
         val point = knownPoints[target] ?: graph.triangulate(knownPoints, target)
-        return point?.let { "${it.x},${it.y}" } ?: "No point found"
+        return point?.let { (x, y) -> "$x,$y" } ?: "No point found"
     }
 }

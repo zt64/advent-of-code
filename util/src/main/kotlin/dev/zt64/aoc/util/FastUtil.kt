@@ -3,8 +3,8 @@ package dev.zt64.aoc.util
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.contract
 
-@Suppress("BanInlineOptIn")
 @OptIn(ExperimentalContracts::class)
+@Suppress("BanInlineOptIn")
 inline fun <T> List<T>.fastForEach(action: (T) -> Unit) {
     contract { callsInPlace(action) }
     for (index in indices) {
@@ -13,8 +13,8 @@ inline fun <T> List<T>.fastForEach(action: (T) -> Unit) {
     }
 }
 
-@Suppress("BanInlineOptIn")
 @OptIn(ExperimentalContracts::class)
+@Suppress("BanInlineOptIn")
 inline fun <T> List<T>.fastForEachIndexed(action: (Int, T) -> Unit) {
     contract { callsInPlace(action) }
     for (index in indices) {
@@ -23,8 +23,8 @@ inline fun <T> List<T>.fastForEachIndexed(action: (Int, T) -> Unit) {
     }
 }
 
-@Suppress("BanInlineOptIn")
 @OptIn(ExperimentalContracts::class)
+@Suppress("BanInlineOptIn")
 inline fun <T, R> List<T>.fastMap(transform: (T) -> R): List<R> {
     contract { callsInPlace(transform) }
     val target = ArrayList<R>(size)
@@ -32,8 +32,8 @@ inline fun <T, R> List<T>.fastMap(transform: (T) -> R): List<R> {
     return target
 }
 
-@Suppress("BanInlineOptIn")
 @OptIn(ExperimentalContracts::class)
+@Suppress("BanInlineOptIn")
 inline fun <T, R> List<T>.fastMapNotNull(transform: (T) -> R?): List<R> {
     contract { callsInPlace(transform) }
     val target = ArrayList<R>(size)

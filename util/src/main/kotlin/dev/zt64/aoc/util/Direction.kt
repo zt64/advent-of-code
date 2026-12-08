@@ -37,7 +37,8 @@ fun Direction.cardinalTurn(cw: Boolean): Direction = Directions.CARDINALS[
     (
         Directions.CARDINALS.indexOf(
             this
-        ) + if (cw) 1 else -1
+        ) +
+            if (cw) 1 else -1
     ).mod(Directions.CARDINALS.size)
 ]
 

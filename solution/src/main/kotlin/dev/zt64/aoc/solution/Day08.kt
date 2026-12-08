@@ -8,12 +8,13 @@ class Day08(input: String) : Day(input) {
     private val pwStart = input.lines()[1].substringAfter(": ").toInt()
     private val pwLength = input.lines()[2].substringAfter(": ").toInt()
 
+    // https://en.wikipedia.org/wiki/Triangular_number
     private fun getPassword(start: Long, length: Int): String = CharArray(length) { offset ->
         var index = start + offset - 1
         while (index >= seed.length) {
             val distance = index - seed.length
             val chunk = (sqrt(1 + 8 * distance.toDouble()).toLong() - 1) / 2
-            val chunkStart = chunk * (chunk + 1) / 2
+            val chunkStart = chunk * (chunk + 1) / 2 // Triangular number
             index = 2 * chunk - (distance - chunkStart)
         }
 

@@ -18,9 +18,13 @@ class Day05(input: String) : Day(input) {
 
     private sealed interface Button {
         data class Append(val a: Int) : Button
+
         data class Multiply(val a: Int) : Button
+
         data class Divide(val a: Int) : Button
+
         data class Replace(val a: Int, val b: Int) : Button
+
         data object Octal : Button
     }
 
@@ -42,7 +46,7 @@ class Day05(input: String) : Day(input) {
     }
 
     private fun checkFrontier(frontier: List<Long>, visit: (result: Long) -> Boolean): List<Long> {
-            val next: MutableList<Long> = []
+        val next: MutableList<Long> = []
 
         frontier.forEach { state ->
             buttons.forEach { b ->

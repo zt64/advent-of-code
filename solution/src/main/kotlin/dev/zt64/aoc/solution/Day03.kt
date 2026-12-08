@@ -37,8 +37,8 @@ class Day03(input: String) : Day(input) {
 
             (1..maxDistance).count { d ->
                 grid[x + d, y + d] == '#' &&
-                        grid[x + d, y] == '#' &&
-                        grid[x, y + d] == '#'
+                    grid[x + d, y] == '#' &&
+                    grid[x, y + d] == '#'
             }
         }
     }
@@ -71,8 +71,8 @@ class Day03(input: String) : Day(input) {
                 if (bottomLeft !in grid || bottomRight !in grid) return@count false
 
                 tl.dist(bottomRight) == tr.dist(bottomLeft) &&
-                        grid[bottomLeft] == '#' &&
-                        grid[bottomRight] == '#'
+                    grid[bottomLeft] == '#' &&
+                    grid[bottomRight] == '#'
             }
         }
     }
