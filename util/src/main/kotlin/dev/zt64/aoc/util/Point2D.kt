@@ -52,3 +52,13 @@ fun Point2D.manhattanRadius(radius: Int): List<Point2D> {
         }
     }
 }
+
+/**
+ * Calculate the midpoint between two points
+ *
+ * @param other the other point
+ * @return the midpoint
+ */
+fun Point2D.midpoint(other: Point2D): Point2D {
+    return (this + other) / 2
+}
