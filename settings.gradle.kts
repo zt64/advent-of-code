@@ -32,3 +32,4 @@ toolchainManagement {
 
 rootProject.name = "advent-of-code"
 include(":common", ":loader", ":solution", ":util", ":visualization")
+includeBuild("build-logic")

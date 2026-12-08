@@ -1,11 +1,7 @@
 plugins {
-    alias(libs.plugins.kotlin)
+    id("kotlin-common")
     alias(libs.plugins.compose)
     alias(libs.plugins.compose.compiler)
-}
-
-kotlin {
-    jvmToolchain(25)
 }
 
 dependencies {

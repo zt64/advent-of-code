@@ -4,17 +4,20 @@ compose = "1.13.0"
 compose-material3 = "1.12.0-alpha03"
 coroutines = "1.11.0"
 ktor = "3.6.2"
-ktlintPlugin = "14.0.1"
+ktlintPlugin = "15.0.0"
 graalvm = "1.1.20"
 clikt = "5.2.1"
+benchmark = "0.5.0"
 #noinspection UnusedVersionCatalogEntry
-ktlint = "1.8.0"
+ktlint = "2.0.0"
 
 [libraries]
 coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
 ktor-client-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor" }
 clikt = { module = "com.github.ajalt.clikt:clikt", version.ref = "clikt" }
+kotlin-gradlePlugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+ktlint-gradlePlugin = { module = "org.jlleitschuh.gradle.ktlint:org.jlleitschuh.gradle.ktlint.gradle.plugin", version.ref = "ktlintPlugin" }
 
 # Compose
 compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "compose-material3" }

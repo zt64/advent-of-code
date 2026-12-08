@@ -1,15 +1,10 @@
 plugins {
     application
 
-    alias(libs.plugins.kotlin)
-    alias(libs.plugins.ktlint)
+    id("kotlin-common")
+
     alias(libs.plugins.graalBuildTools)
-}
-
-val jvmVersion = 25
-
-kotlin {
-    jvmToolchain(jvmVersion)
+    alias(libs.plugins.benchmark)
 }
 
 application {
