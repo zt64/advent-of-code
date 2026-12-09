@@ -4,7 +4,6 @@ plugins {
     id("kotlin-common")
 
     alias(libs.plugins.graalBuildTools)
-    alias(libs.plugins.benchmark)
 }
 
 application {
@@ -35,7 +34,7 @@ graalvmNative {
     }
 
     metadataRepository {
-        enabled.set(true)
+        enabled = true
     }
 }
 

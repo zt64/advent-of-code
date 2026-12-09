@@ -113,7 +113,9 @@ internal class Loader : CliktCommand() {
 
                 example -> {
                     if (parts.none { registration.example(it).isNotEmpty() }) {
-                        throw CliktError("No annotated example found for the selected part(s) of day $dayNum")
+                        throw CliktError(
+                            "No annotated example found for the selected part(s) of day $dayNum"
+                        )
                     }
                     printHeading("Example Input")
                     runExamples(registration, parts)
@@ -126,7 +128,11 @@ internal class Loader : CliktCommand() {
                         terminal.println()
                     }
                     printHeading("Real Input")
-                    runDay(InputLoader.real(dayNum), registration.constructor, parts) { part, newDay ->
+                    runDay(
+                        InputLoader.real(dayNum),
+                        registration.constructor,
+                        parts
+                    ) { part, newDay ->
                         runPart(part, newDay, prefix = partTreePrefix(part, parts))
                     }
                 }
@@ -173,7 +179,7 @@ internal class Loader : CliktCommand() {
         label: String = "Part ${part.label}",
         prefix: String = "  "
     ) {
-        val (result, duration) = try {
+        val (value, duration) = try {
             measureWithWarmup(warmup, sampleCount, newDay) { day ->
                 when (part) {
                     Part.ONE -> day.part1(expected != null)
@@ -188,11 +194,11 @@ internal class Loader : CliktCommand() {
 
         terminal.print(
             "$prefix${bold(label)}  ${dim(formattedDuration.padStart(6))}" +
-                    "  ${dim("→")}  ${blue(result.toString())}"
+                    "  ${dim("→")}  ${blue(value.toString())}"
         )
 
         if (expected != null) {
-            if (result.toString() == expected) {
+            if (value.toString() == expected) {
                 terminal.println("  ${green("✓")}")
             } else {
                 terminal.println("  ${red("✗")} ${red("Expected: $expected")}")
@@ -234,13 +240,14 @@ internal fun <T, R> measureWithWarmup(
     require(samples > 0)
     repeat(iterations) {
         val instance = newInstance()
-        measureTimedValue { run(instance) }
+        val _ = measureTimedValue { run(instance) }
     }
 
     val measurements = List(samples) {
         val instance = newInstance()
         measureTimedValue { run(instance) }
     }
+
     return TimedValue(measurements.first().value, medianDuration(measurements.map { it.duration }))
 }
 
