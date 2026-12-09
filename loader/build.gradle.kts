@@ -39,11 +39,18 @@ graalvmNative {
 }
 
 dependencies {
+    implementation(project(":common"))
+    implementation(project(":solution"))
+
     implementation(libs.kotlin.coroutines)
     implementation(libs.kotlin.reflect)
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.okhttp)
     implementation(libs.clikt)
-    implementation(project(":common"))
-    implementation(project(":solution"))
+    testImplementation(libs.junit5)
+    testImplementation(libs.kotlin.test)
+}
+
+tasks.test {
+    useJUnitPlatform()
 }

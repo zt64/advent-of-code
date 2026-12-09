@@ -4,6 +4,7 @@ compose = "1.13.0"
 compose-material3 = "1.12.0-alpha03"
 coroutines = "1.11.0"
 ktor = "3.6.2"
+junit5 = "5.14.5"
 ktlintPlugin = "15.0.0"
 graalvm = "1.1.20"
 clikt = "5.2.1"
@@ -15,6 +16,7 @@ ktlint = "2.0.0"
 kotlin-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test" }
+junit5 = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit5" }
 ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
 ktor-client-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor" }
 clikt = { module = "com.github.ajalt.clikt:clikt", version.ref = "clikt" }
