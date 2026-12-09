@@ -39,11 +39,11 @@ graalvmNative {
 }
 
 dependencies {
-    implementation(libs.coroutines)
+    implementation(libs.kotlin.coroutines)
+    implementation(libs.kotlin.reflect)
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.okhttp)
     implementation(libs.clikt)
-    implementation(kotlin("reflect"))
     implementation(project(":common"))
     implementation(project(":solution"))
 }
