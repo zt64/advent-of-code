@@ -6,11 +6,18 @@ data class Point2D(
     val x: Int,
     val y: Int
 ) {
+    constructor(point: String) : this(
+        point.substringBefore(',').trim().toInt(),
+        point.substringAfter(',', "").trim().toInt()
+    )
+
     operator fun plus(other: Point2D) = Point2D(x + other.x, y + other.y)
 
     operator fun minus(other: Point2D) = Point2D(x - other.x, y - other.y)
 
     operator fun times(scalar: Int) = Point2D(x * scalar, y * scalar)
+
+    operator fun times(other: Point2D) = Point2D(x * other.x, y * other.y)
 
     operator fun div(scalar: Int) = Point2D(x / scalar, y / scalar)
 
@@ -20,6 +27,10 @@ data class Point2D(
     inline val down get() = Point2D(x, y + 1)
     inline val left get() = Point2D(x - 1, y)
     inline val right get() = Point2D(x + 1, y)
+
+    companion object {
+        val ZERO: Point2D = Point2D(0, 0)
+    }
 }
 
 val Point2D.neighbors: List<Point2D>

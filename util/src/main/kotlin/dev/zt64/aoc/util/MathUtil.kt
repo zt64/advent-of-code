@@ -1,5 +1,6 @@
 package dev.zt64.aoc.util
 
+import kotlin.math.absoluteValue
 import kotlin.math.floor
 import kotlin.math.log10
 import kotlin.math.sqrt
@@ -63,3 +64,5 @@ fun concat(vararg ints: Int): Int {
     }
     return total
 }
+
+tailrec fun gcd(a: Int, b: Int): Int = if (b == 0) a.absoluteValue else gcd(b, a % b)

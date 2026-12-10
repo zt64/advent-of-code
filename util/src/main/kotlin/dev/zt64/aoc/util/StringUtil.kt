@@ -16,6 +16,8 @@ fun String.splitAtIndex(index: Int): Pair<String, String> = take(index) to drop(
  */
 fun String.halve(): Pair<String, String> = splitAtIndex(length / 2)
 
+fun String.words() = split(" ")
+
 fun String.substringBetween(start: String, end: String): String =
     substringAfter(start).substringBefore(end)
 
@@ -34,3 +36,5 @@ fun String.permutations(): List<String> {
             }
         }.distinct()
 }
+
+operator fun <T> List<T>.component6(): T = get(5)
