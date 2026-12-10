@@ -7,7 +7,13 @@ kotlin {
     jvmToolchain(26)
 
     compilerOptions {
-        freeCompilerArgs.add("-Xcollection-literals")
+        freeCompilerArgs.addAll(
+            "-Xcollection-literals",
+            "-Xcompanion-blocks-and-extensions",
+            "-Xcompanion-blocks",
+            "-Xfull-value-classes",
+            "-Xcontext-sensitive-resolution"
+        )
     }
 }
 
