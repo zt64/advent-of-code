@@ -6,7 +6,7 @@ end_of_line = lf
 indent_size = 4
 indent_style = space
 insert_final_newline = false
-max_line_length = 100
+max_line_length = 120
 tab_width = 4
 ij_continuation_indent_size = 8
 ij_smart_tabs = false
@@ -15,6 +15,7 @@ ij_wrap_on_typing = false
 [*.{kt,kts}]
 ij_kotlin_allow_trailing_comma = false
 ij_kotlin_allow_trailing_comma_on_call_site = false
+ij_kotlin_line_break_after_multiline_when_entry = false
 ktlint_code_style = ktlint_official
 ktlint_experimental = enabled
 ktlint_standard_no-wildcard-imports = disabled
