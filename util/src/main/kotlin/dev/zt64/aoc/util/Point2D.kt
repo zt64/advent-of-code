@@ -13,6 +13,7 @@ data class Point2D(
 
     operator fun plus(other: Point2D) = Point2D(x + other.x, y + other.y)
 
+    operator fun plus(other: Pair<Int, Int>) = Point2D(x + other.first, y + other.second)
     operator fun minus(other: Point2D) = Point2D(x - other.x, y - other.y)
 
     operator fun times(scalar: Int) = Point2D(x * scalar, y * scalar)

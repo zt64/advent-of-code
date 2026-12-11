@@ -1,4 +1,8 @@
-package dev.zt64.aoc.util
+package dev.zt64.aoc.util.grid
+
+import dev.zt64.aoc.util.Direction
+import dev.zt64.aoc.util.Point2D
+import dev.zt64.aoc.util.neighbors
 
 data class GridCell<T : Any>(
     val position: Point2D,
@@ -49,7 +53,7 @@ class Grid2D<T : Any>(
     operator fun set(point: Point2D, value: T) = set(point.x, point.y, value)
 
     /** Returns `true` when ([x], [y]) is inside the grid. */
-    fun contains(x: Int, y: Int): Boolean = x in 0 until width && y in 0 until height
+    fun contains(x: Int, y: Int): Boolean = x in 0 ..<width && y in 0..<height
 
     /** Returns the value at ([x], [y]), or `null` when the position is outside the grid. */
     fun getOrNull(x: Int, y: Int): T? = if (contains(x, y)) data[idx(x, y)] else null
@@ -62,8 +66,15 @@ class Grid2D<T : Any>(
      * the grid.
      */
     fun getOrNull(x: Int, y: Int, direction: Direction): T? {
-        val (dy, dx) = direction
+        val [dy, dx] = direction
         return getOrNull(x + dx, y + dy)
+    }
+
+    fun neighbors(point: Point2D): Set<Pair<Point2D, T>> {
+        return point.neighbors.mapNotNull { neighbor ->
+            val value = getOrNull(neighbor) ?: return@mapNotNull null
+            neighbor to value
+        }.toSet()
     }
 
     /**
