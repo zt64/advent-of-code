@@ -7,7 +7,7 @@ typealias Node = Pair<Int, Set<Int>>
 
 class Day06(input: String) : Day(input) {
     private val instructions = input.lines().map { line ->
-        line.split("-").let { (id, lights) ->
+        line.split("-").let { [id, lights] ->
             id.toInt() to lights.split(",").map(String::toInt)
         }
     }
@@ -20,7 +20,7 @@ class Day06(input: String) : Day(input) {
             return nodes.getOrPut(id) { graph.addNode(id) }
         }
 
-        instructions.forEach { (light, connectedLights) ->
+        instructions.forEach { [light, connectedLights] ->
             val from = nodeFor(light)
 
             connectedLights.forEach { other ->

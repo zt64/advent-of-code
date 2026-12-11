@@ -2,7 +2,7 @@ package dev.zt64.aoc.solution
 
 import dev.zt64.aoc.annotation.Solved
 import dev.zt64.aoc.util.Directions
-import dev.zt64.aoc.util.toGrid
+import dev.zt64.aoc.util.grid.toGrid
 
 class Day09(input: String) : Day(input) {
     private sealed interface Tile {
@@ -33,7 +33,7 @@ class Day09(input: String) : Day(input) {
         }
     }
 
-//    @Solved(
+    //    @Solved(
 //        example = """
 //            ...#..
 //            ......

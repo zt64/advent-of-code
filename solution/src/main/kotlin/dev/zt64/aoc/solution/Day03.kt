@@ -3,7 +3,7 @@ package dev.zt64.aoc.solution
 import dev.zt64.aoc.annotation.Solved
 import dev.zt64.aoc.util.Point2D
 import dev.zt64.aoc.util.dist
-import dev.zt64.aoc.util.toGrid
+import dev.zt64.aoc.util.grid.toGrid
 import kotlin.math.abs
 
 class Day03(input: String) : Day(input) {

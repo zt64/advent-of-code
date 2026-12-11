@@ -29,9 +29,7 @@ class Day08(input: String) : Day(input) {
         """,
         result = "dceacbed"
     )
-    override fun part1(example: Boolean): Any {
-        return getPassword(pwStart.toLong(), pwLength)
-    }
+    override fun part1(example: Boolean) = getPassword(pwStart.toLong(), pwLength)
 
     @Solved(
         example = """
@@ -41,7 +39,5 @@ class Day08(input: String) : Day(input) {
         """,
         result = "edebcaac"
     )
-    override fun part2(example: Boolean): Any {
-        return getPassword(pwStart + 100000000000000, pwLength)
-    }
+    override fun part2(example: Boolean) = getPassword(pwStart + 100000000000000, pwLength)
 }
