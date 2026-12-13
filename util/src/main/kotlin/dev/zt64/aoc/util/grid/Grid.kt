@@ -77,6 +77,18 @@ class Grid2D<T : Any>(
         }.toSet()
     }
 
+    /** Returns the values along the outer boundary of the grid. */
+    val edges: Set<T>
+        get() = if (width == 0 || height == 0) {
+            emptySet()
+        } else {
+            buildSet {
+                addAll(row(0))
+                addAll(row(height - 1))
+                addAll(column(0))
+                addAll(column(width - 1))
+            }
+        }
     /**
      * Returns `true` when [point] is inside the grid.
      */
@@ -160,12 +172,12 @@ class Grid2D<T : Any>(
         return sum
     }
 
-    fun filter(filter: (value: T) -> Boolean): List<Pair<Point2D, T>> {
+    fun filter(filter: (value: T) -> Boolean): List<GridCell<T>> {
         return buildList {
             for (y in 0 until height) {
                 for (x in 0 until width) {
                     val p = Point2D(x, y)
-                    if (filter(get(p))) add(p to get(p))
+                    if (filter(get(p))) add(GridCell(p, get(p)))
                 }
             }
         }

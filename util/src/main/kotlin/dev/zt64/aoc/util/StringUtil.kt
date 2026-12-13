@@ -18,6 +18,9 @@ fun String.halve(): Pair<String, String> = splitAtIndex(length / 2)
 
 fun String.words() = split(" ")
 
+fun <R> List<String>.mapLines(transform: (List<String>) -> R) = map { transform(it.lines()) }
+fun <K, V> List<String>.associateLines(transform: (List<String>) -> Pair<K, V>) = associate { transform(it.lines()) }
+
 fun String.substringBetween(start: String, end: String): String =
     substringAfter(start).substringBefore(end)
 

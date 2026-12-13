@@ -41,6 +41,12 @@ class Graph<T> : Collection<GraphNode<T>> {
 
     override fun containsAll(elements: Collection<GraphNode<T>>): Boolean =
         nodes.containsAll(elements)
+
+    override fun toString(): String {
+        return nodes.joinToString("\n", prefix = "\n", postfix = "\n") { node ->
+            "${node.value} -> ${node.edges.joinToString(", ")}"
+        }
+    }
 }
 
 /** Returns the nodes reachable from [start] in breadth-first order, including [start]. */

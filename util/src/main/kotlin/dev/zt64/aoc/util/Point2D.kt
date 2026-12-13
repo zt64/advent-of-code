@@ -29,6 +29,10 @@ data class Point2D(
     inline val left get() = Point2D(x - 1, y)
     inline val right get() = Point2D(x + 1, y)
 
+    operator fun plus(other: Direction) = this + other.offset
+
+    override fun toString(): String = "($x, $y)"
+
     companion object {
         val ZERO: Point2D = Point2D(0, 0)
     }
