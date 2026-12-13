@@ -11,7 +11,7 @@ fun main() {
         MaterialTheme(
             colorScheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()
         ) {
-
+            Day12()
         }
     }
 }
