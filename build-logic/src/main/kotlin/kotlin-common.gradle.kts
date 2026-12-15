@@ -19,4 +19,5 @@ kotlin {
 
 ktlint {
     ignoreFailures = true
+    version = "2.0.0"
 }
