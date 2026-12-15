@@ -11,7 +11,7 @@
       <option name="taskNames">
         <list>
           <option value=":loader:run" />
-          <option value="--args=&quot;--example&quot;" />
+          <option value="--args=&quot;9&quot;" />
         </list>
       </option>
       <option name="vmOptions" />
